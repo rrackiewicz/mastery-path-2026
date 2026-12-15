@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository
 
-**mastery-path-2026-apex** — early-stage project, currently being scaffolded.
+**mastery-path-2026-apex** — early-stage project, currently being scaffolded. Product design docs for Pathforge (working codename) live in `docs/`; start with `docs/vision.md`. There is no code yet.
 
 ## Key Conventions
 
