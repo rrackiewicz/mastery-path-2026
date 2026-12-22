@@ -29,6 +29,8 @@ There are two kinds of AI in Pathforge, and only one is paid.
 
 **The test:** does the feature generate something for one person? If yes, it can be paid. If it works without AI, or it's infrastructure that makes the platform work for everyone, it's free.
 
+**Operational AI is a cost of doing business (Ray, 2026-12-15).** AI that keeps the system working is absorbed, not charged: ML that improves Pathforge, auto-generated path tags (they serve discovery for everyone), and matching learners to paths by prior knowledge. Each call costs fractions of a cent; it only becomes a real line item at tens or hundreds of thousands of users, and at that point paid pricing is adjusted to cover it, rather than charging for operational AI. Keeping it cheap by design: cheap embeddings for retrieval with a small model only for the final few candidates (never a model call per learner-path pair); tags regenerated on meaningful changes and debounced, not on every keystroke; caching; and rate limits so free operational AI can't be abused (for example by mass-creating spam paths). **What we don't do:** replace AI judgement with hand-written code to save money (keyword rules, level taxonomies, hand-built heuristics standing in for what a model understands). That code is brittle, costs more to maintain than the calls it saves, and is the taxonomy problem this product exists to avoid. Saving money is about *when* AI is called, never about swapping it for rules. **Generate once, store, serve:** anything that's the same for everyone is computed ahead of time and stored, not generated per visit: the landing page's learning-network background, topic graphs, and the 3D visualizations ([Path Visualization](path-visualization.md), PathBrain). These are refreshed on a schedule as offline batch jobs (which also run at lower prices than live calls), and every visitor gets the stored result for free.
+
 ## Always Free
 
 ### Learners
@@ -42,8 +44,8 @@ There are two kinds of AI in Pathforge, and only one is paid.
 
 ### Creators
 
-- Build and publish paths and threads by hand
-- Weave threads into paths, and set weaving permissions
+- Build and publish paths by hand
+- Join shorter paths into longer ones, and set who may include yours
 - Get discovered through inferred topics, with no tagging
 - See your credibility progress and monetization thresholds
 - Build a community around your path
@@ -89,3 +91,9 @@ A monetized path is a creator's own price for their mentorship or premium curati
 ## Open Questions
 
 - **Do premium paths contradict "Paths should never be blocked by paywalls"** in the [Vision](vision.md)? The likely answer is that the rule applies to resources within a path, not to a creator charging for mentorship, but it should be stated explicitly.
+
+## Import and Export (Ray, 2026-12-22)
+
+- **Import:** Markdown (headings and lists become a path's outline and nodes' blocks), and perhaps Excel or CSV structure, to bootstrap a path's architecture.
+- **Export:** Markdown and JSON, so creators can move their work between products. Ray sees export as a paid feature. **Recommendation (open for Ray's decision):** a basic export of your own content (JSON and plain Markdown) is free, because charging to take your own work out reads as lock-in, contradicts the open-web spirit, and data-portability rights (GDPR) point the same way. Paid tiers sell fidelity and convenience instead: Markdown with styling preserved, bulk export of every path, scheduled backups, and direct export into other products.
+
