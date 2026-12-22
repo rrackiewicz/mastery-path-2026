@@ -19,7 +19,7 @@ Pathforge lets anyone build or follow a guided learning journey made from the be
 ## Core Tenets
 
 1. **The best resources already exist.** Pathforge sequences what's already out there. It doesn't create content or lock it behind walls.
-2. **Paths are serial, never branching.** One thread, one opinion about what comes next. The hard call about sequence is the value.
+2. **Paths are serial, never branching.** One trail, one opinion about what comes next. The hard call about sequence is the value.
 3. **Humans structure learning. AI supports it.** AI finds resources, adapts pacing, answers questions. Humans decide the order and the why. AI is good at curation but bad at structuring learning — that's a deeply human endeavor.
 4. **Credibility is earned, not bestowed.** Everyone starts as a learner. The platform recognizes what you've demonstrated, not what you've claimed.
 5. **Outcomes are the measure.** Path quality is determined by whether followers actually got where they were going — not by ratings or polish.
@@ -40,19 +40,27 @@ A learner joins a community on a journey built by someone who's already navigate
 ### Share Your Expertise `AI Recommended`
 A creator names their path, brings the structure and the why, and builds a community of learners around it. AI helps with resource discovery and logistics. Credibility is earned through learner outcomes. Monetization is unlocked through demonstrated, domain-specific credibility.
 
+### A Fourth Audience: Enterprise
+
+Organizations are a fourth category of user alongside learners, followers and creators. The most likely use is training: rather than building internal courseware on large, general topics, an organization sequences the best external resources into paths for its people. It's the same premise as the rest of Pathforge. Enterprise use is out of scope for the public landing page. See [Product Entry Points](product-entry-points.md) for open questions.
+
 ## Path Structure
 
-### Paths and Threads
+### Paths
 
-A **path** is a complete learning journey — serial, opinionated, one clear next step at every point. A **thread** is a focused, self-contained learning unit. Paths are woven from threads. Creators can build monolithic paths or compose them from smaller threads stitched together.
+A **path** is a learning journey — serial, opinionated, one clear next step at every point. Paths can be short and focused or long and comprehensive, and paths are built from other paths. Creators can build monolithic paths or join shorter paths, their own or others', into longer ones.
 
-Threads can be reused across multiple paths with the creator's permission. A thread on data visualization might appear in a data science path, a journalism path, and a UX design path. This enables cross-boundary discovery, shared maintenance, distributed expertise, and free gateway threads that lead into larger paid journeys.
+Shorter paths can be reused across multiple longer paths with the creator's permission. A short path on data visualization might appear in a data science path, a journalism path, and a UX design path. This enables cross-boundary discovery, shared maintenance, distributed expertise, and free gateway paths that lead into longer paid journeys.
 
-Learners can be on multiple paths simultaneously — Bayesian statistics, conversational Spanish, watercolor painting. Each path is its own serial thread. Switching between paths is natural. Branching within a path is not.
+Learners can be on multiple paths simultaneously — Bayesian statistics, conversational Spanish, watercolor painting. Each path is its own serial sequence. Switching between paths is natural. Branching within a path is not.
 
 ### Nodes
 
-Each node on a path contains the creator's authored narrative — the contextual text that explains why this resource matters at this point, what to pay attention to, and how it connects to what came before. All external content (video, images, audio, courses) is linked, never hosted. Pathforge stores text and structure only.
+Paths are made of nodes. (The docs briefly called them "nodes"; as of 2026-12-16 the word is simply **node**, everywhere.) Each node on a path contains the creator's authored narrative — the contextual text that explains why this resource matters at this point, what to pay attention to, and how it connects to what came before. All external content (video, images, audio, courses) is linked, never hosted. Pathforge stores text and structure only.
+
+### Asides
+
+A node can point to an aside: a short, optional path with supplementary material the learner may benefit from. An aside is a detour, not a fork. The learner takes it, then picks up the main path right where they left off. The path itself still has one sequence and one next step, so asides don't break the rule that paths never branch.
 
 ### Shared Journeys
 
@@ -80,6 +88,23 @@ Community is emergent, not manufactured. It forms around shared paths and shared
 - **Accountability partners:** Intimate, intentional pairing — not forums or cohorts. One or two people on the same terrain, keeping each other honest.
 - **Path communities:** Followers of an expert's path form a community guided by the creator's structure. Mentorship emerges naturally as advanced learners help newer ones.
 - **Creator communities:** Pathforge University — paths about how to build paths, maintained by the platform and by experienced creators. The product teaches itself using itself.
+- **Topic communities (name TBD):** communities that form around a topic. One can publish its own paths, or curate paths from across Pathforge for its members.
+
+### Topic Communities (formerly "Guilds")
+
+This idea comes from the original Mastery Path vision, where these communities were called guilds, alongside masters and apprentices. Pathforge has moved away from that master/apprentice framing, so "guild" is retired and the concept needs a new name. This doc still says "guild" below until one is chosen.
+
+Where a path community forms around one creator's path, a guild forms around a topic and outlives any single path. Members share a domain. The guild publishes paths of its own and curates the best paths others have built, giving newcomers a trusted starting point in that topic.
+
+Open questions:
+- What's the new name? It should fit Pathforge's vocabulary of paths, nodes and forging. (Thread and weave metaphors belong to KnowWeave.)
+- How does a guild form without recruitment or manufactured membership (tenet 10)?
+- Does a guild hold credibility collectively, and how does that interact with individual, domain-specific credibility?
+- How is a guild's curated set of paths different from a longer path built from shorter ones?
+- Can a guild monetize, and how would revenue be shared among members?
+- Is an enterprise effectively a private guild?
+
+Topic communities are also where experts could define standards of learning for their topic, the basis for future certifications that carry weight on Pathforge (see [Credibility and Monetization](credibility-and-monetization.md), Certifications).
 
 ## Credibility and Monetization
 
@@ -97,7 +122,7 @@ See: [Taxonomy and Discovery](taxonomy-and-discovery.md)
 
 ## Plugin Architecture
 
-Pathforge is opinionated about path structure but unopinionated about how learning happens within a domain. Plugins extend node interactions — flashcards, simulations, assessments, case studies. Plugins describe intent through structured data (JSON). Pathforge's renderer turns that data into UI. Plugin developers never touch the DOM. Because plugins are small, schema-validated functions, AI can write them from a description, for developers building reusable plugins and for creators building one-off practice activities.
+Pathforge is opinionated about path structure but unopinionated about how learning happens within a domain. Plugins extend what happens at a node — flashcards, simulations, assessments, case studies. Plugins describe intent through structured data (JSON). Pathforge's renderer turns that data into UI. Plugin developers never touch the DOM. Because plugins are small, schema-validated functions, AI can write them from a description, for developers building reusable plugins and for creators building one-off practice activities.
 
 See: [Plugin Architecture](plugin-architecture.md)
 
@@ -122,11 +147,15 @@ See: [Cross-Platform Research](cross-platform-research.md)
 - [Product Entry Points](product-entry-points.md) — Detailed breakdown of the three doors
 - [AI Integration Strategy](ai-integration-strategy.md) — OpenRouter, managed vs. BYOK, prompt engineering
 - [AI and Free Features](ai-and-free-features.md) — What's free, what's AI-powered and paid, and where the line falls
+- [Roadmap](roadmap.md) — The order things get built: core, AI-powered building, later, someday
+- [Learning Layer](learning-layer.md) — Managing learning in Pathforge: submissions, assessment gates, practice tracking, vitae
+- [Path Builder](path-builder.md) — How paths are structured and built in the Path Builder UI
 - [Data and ML Strategy](data-and-ml-strategy.md) — Postgres + JSONB, pgvector embeddings, ML training phases
-- [Path Visualization](path-visualization.md) — Vertical flow as primary view, horizontal weave as map
+- [Path Visualization](path-visualization.md) — Vertical flow as primary view, trail map for orientation
+- [Style Guide](style-guide.md) — Typography (interface vs. reading scale), colour meaning, controls, icons, layout, motion and keyboard rules
 - [Candidate Names](candidate-names.md) — Mastery Path, Pathforge, KnowWeave
 - [Plugin Architecture](plugin-architecture.md) — How plugins work, security model, renderer
-- [Composability](composability.md) — Threads, weaving, permission model, reuse patterns
+- [Composability](composability.md) — Paths built from paths, permission model, reuse patterns
 - [Credibility and Monetization](credibility-and-monetization.md) — Earned progression, domain-bound standing, visible thresholds
 - [Taxonomy and Discovery](taxonomy-and-discovery.md) — AI-inferred keywords, emergent relationships, natural-language search
 - [Cross-Platform Research](cross-platform-research.md) — Expo/React Native recommendation, monorepo architecture

@@ -36,7 +36,7 @@ export default function flashcard({ dataSources, node }) {
 
 1. Reads the plugin's `config` to identify data dependencies
 2. Fetches external data server-side, validates it, and passes it into the function
-3. Calls the plugin function with context (data sources, node info, learner state)
+3. Calls the plugin function with context (data sources, info about the node it sits on, learner state)
 4. Validates the returned JSON against the component schema
 5. Renders the layout using Pathforge's own React components
 
